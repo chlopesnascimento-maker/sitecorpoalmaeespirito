@@ -1,57 +1,44 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Corpo, Alma e Espírito - Uma Jornada de Transformação</title>
+    <title>Corpo, Alma e Espírito - Uma Jornada de Harmonia</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=Playfair+Display:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
-        /* Estilos para a animação de partículas e fontes */
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #F8F7F4; /* Um branco mais quente e calmo */
+            background-color: #F8F7F4;
             color: #333;
+            overflow-x: hidden;
         }
-        h1, h2, h3 {
-            font-family: 'Playfair Display', serif;
-        }
-        #particle-canvas {
+        #particles-js {
             position: fixed;
-            top: 0;
-            left: 0;
             width: 100%;
             height: 100%;
-            z-index: -1;
-            opacity: 1; /* Aumentado para dar mais visibilidade às partículas com baixa opacidade */
+            top: 0;
+            left: 0;
+            z-index: 0;
         }
         .cta-button {
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px 0 rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
         .cta-button:hover {
             transform: translateY(-3px);
-            box-shadow: 0 6px 20px 0 rgba(0, 0, 0, 0.15);
-        }
-        .glass-card {
-            background: rgba(255, 255, 255, 0.6);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
         }
     </style>
 </head>
-<body class="overflow-x-hidden">
-
-    <!-- Canvas para a animação de partículas -->
-    <canvas id="particle-canvas"></canvas>
+<body>
+    <canvas id="particles-js"></canvas>
 
     <div class="relative z-10">
         <!-- Seção Hero -->
         <header class="text-center py-20 md:py-32 px-4">
-                  
+                       
             <h1 class="text-4xl md:text-6xl font-bold text-gray-800 leading-tight">Uma Jornada de Harmonia Entre</h1>
             <h2 class="text-5xl md:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-500 via-red-500 to-blue-600 mt-2">Corpo, Alma e Espírito</h2>
             <p class="mt-6 max-w-2xl mx-auto text-lg md:text-xl text-gray-600">Este não é apenas um livro. É um mapa para a paz interior, uma chave para a sua transformação e o cumprimento de uma missão divina.</p>
@@ -108,24 +95,18 @@
             <section class="py-16 md:py-24">
                 <div class="grid md:grid-cols-5 gap-12 items-center">
                     <div class="md:col-span-2">
-                        <!-- Placeholder para Capa do Livro -->
-                        <div class="bg-gray-200 rounded-lg shadow-2xl p-4 transform transition duration-500 hover:scale-105">
-                             <img src="https://placehold.co/400x600/F8F7F4/333333?text=Capa+do+Livro" alt="Capa do livro Corpo, Alma e Espírito" class="rounded-md w-full">
-                        </div>
+                        <!-- Substitua pela imagem da capa do seu livro -->
+                        <img src="https://i.imgur.com/nCYEEDR.png" alt="Capa do livro Corpo, Alma e Espírito" class="rounded-lg shadow-2xl mx-auto">
                     </div>
                     <div class="md:col-span-3">
-                        <h2 class="text-4xl font-bold text-gray-800 mb-4">Uma Missão Divina em Palavras</h2>
-                        <p class="text-lg text-gray-600 mb-4 leading-relaxed">
-                            "Corpo, Alma e Espírito" nasceu de um profundo chamado, uma missão confiada por Deus para trazer luz, cura e direção. Cada página foi escrita não apenas com tinta, mas com oração, buscando traduzir a sabedoria celestial em um guia prático e tocante para a sua vida.
-                        </p>
-                        <p class="text-lg text-gray-600 leading-relaxed">
-                            É um livro para ser sentido, não apenas lido. É um convite para pausar, respirar e se reconectar com as três partes essenciais do seu ser, encontrando a harmonia que o Criador planejou para você desde o início.
-                        </p>
+                        <h2 class="text-4xl font-bold text-gray-800 mb-4">A Resposta Que Você Procura Está Nestas Páginas</h2>
+                        <p class="text-lg text-gray-600 mb-4 leading-relaxed">Este livro não nasceu de uma simples ideia, mas de uma missão divina. É uma ferramenta de cura e clareza, criada para ajudar você a navegar os desafios da vida com a sabedoria de quem compreende a si mesmo por completo.</p>
+                        <p class="text-lg text-gray-600 leading-relaxed">Aqui, você não encontrará apenas teorias, mas um guia prático para harmonizar as três esferas essenciais do seu ser: o corpo que te abriga, a alma que te move e o espírito que te conecta ao sagrado.</p>
                     </div>
                 </div>
             </section>
-
-            <!-- Seção Sobre o Livro (Ícones) -->
+            
+            <!-- Seção de Ícones -->
             <section class="py-16">
                 <div class="grid md:grid-cols-3 gap-12 text-center">
                     <!-- Corpo -->
@@ -159,78 +140,135 @@
             </section>
             
             <!-- Seção Esboço do Livro -->
-            <section class="py-16 md:py-24">
+            <section class="py-16 md:py-24 bg-white/50 rounded-lg shadow-inner">
                  <div class="text-center mb-12">
-                    <h2 class="text-4xl font-bold text-gray-800">O Que Você Encontrará Nestas Páginas?</h2>
-                    <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">Uma prévia da jornada que aguarda por você. Um vislumbre do caminho para a plenitude.</p>
+                    <h2 class="text-4xl font-bold text-gray-800">O Que Você Encontrará</h2>
+                    <p class="mt-4 text-lg text-gray-600">Uma espiada no caminho da sua transformação.</p>
                 </div>
-                <div class="max-w-4xl mx-auto glass-card rounded-2xl p-8 md:p-12 shadow-lg">
-                    <ul class="space-y-6">
-                        <li class="flex items-start">
-                            <div class="flex-shrink-0 h-6 w-6 rounded-full bg-sky-200 flex items-center justify-center mr-4 mt-1">
-                                <span class="text-sky-700 font-bold text-sm">1</span>
-                            </div>
-                            <div>
-                                <h4 class="text-xl font-semibold text-gray-800">Parte I: O Templo (Corpo)</h4>
-                                <p class="text-gray-600 mt-1">Reconhecendo o corpo como um presente divino. Nutrição, movimento e descanso como atos de adoração e autocuidado.</p>
-                            </div>
-                        </li>
-                         <li class="flex items-start">
-                            <div class="flex-shrink-0 h-6 w-6 rounded-full bg-red-200 flex items-center justify-center mr-4 mt-1">
-                                <span class="text-red-700 font-bold text-sm">2</span>
-                            </div>
-                            <div>
-                                <h4 class="text-xl font-semibold text-gray-800">Parte II: A Essência (Alma)</h4>
-                                <p class="text-gray-600 mt-1">Mergulhando no mundo das emoções, dos sonhos e do propósito de vida. Como curar feridas e libertar seu potencial.</p>
-                            </div>
-                        </li>
-                         <li class="flex items-start">
-                            <div class="flex-shrink-0 h-6 w-6 rounded-full bg-yellow-200 flex items-center justify-center mr-4 mt-1">
-                                <span class="text-yellow-700 font-bold text-sm">3</span>
-                            </div>
-                            <div>
-                                <h4 class="text-xl font-semibold text-gray-800">Parte III: A Conexão (Espírito)</h4>
-                                <p class="text-gray-600 mt-1">Desenvolvendo a intimidade com Deus. Práticas de oração, meditação e como ouvir a voz do Espírito no seu dia a dia.</p>
-                            </div>
-                        </li>
-                        <li class="flex items-start">
-                            <div class="flex-shrink-0 h-6 w-6 rounded-full bg-gray-300 flex items-center justify-center mr-4 mt-1">
-                                <span class="text-gray-700 font-bold text-sm">4</span>
-                            </div>
-                            <div>
-                                <h4 class="text-xl font-semibold text-gray-800">Parte IV: A Sinfonia da Harmonia</h4>
-                                <p class="text-gray-600 mt-1">Integrando as três esferas para viver uma vida plena, equilibrada e com um profundo senso de paz e significado.</p>
-                            </div>
-                        </li>
+                <div class="max-w-3xl mx-auto">
+                    <ul class="space-y-6 text-lg text-gray-700">
+                        <li class="flex items-start"><span class="text-yellow-500 font-bold mr-4 text-2xl">&#10003;</span> <div><strong>Parte I: O Templo (Corpo)</strong> - Como nosso corpo físico é a manifestação visível da nossa saúde espiritual e emocional.</div></li>
+                        <li class="flex items-start"><span class="text-red-500 font-bold mr-4 text-2xl">&#10003;</span> <div><strong>Parte II: A Bússola (Alma)</strong> - Mergulhe nas suas emoções, paixões e propósito. Aprenda a gerir seu coração e a tomar decisões alinhadas com sua verdade.</div></li>
+                        <li class="flex items-start"><span class="text-blue-600 font-bold mr-4 text-2xl">&#10003;</span> <div><strong>Parte III: A Conexão (Espírito)</strong> - Descubra como fortalecer sua fé, entender os sinais do Divino e viver uma vida de serenidade e confiança espiritual.</div></li>
+                        <li class="flex items-start"><span class="text-gray-700 font-bold mr-4 text-2xl">&#10003;</span> <div><strong>Parte IV: A Harmonia</strong> - Técnicas e práticas diárias para integrar Corpo, Alma e Espírito, alcançando um estado de equilíbrio e plenitude duradouros.</div></li>
                     </ul>
                 </div>
             </section>
 
-            <!-- Seção de Conexão Emocional (Por que comprar?) -->
-            <section class="py-16 md:py-24 text-center bg-sky-50 rounded-3xl my-16">
-                 <div class="max-w-3xl mx-auto px-4">
-                    <h2 class="text-4xl font-bold text-gray-800">Você sente que algo está faltando?</h2>
-                    <p class="mt-6 text-xl text-gray-700 leading-relaxed">
-                        Talvez você busque respostas em meio ao caos do dia a dia. Talvez sinta um vazio que nada parece preencher, ou uma busca incessante por um propósito maior. Você cuida do corpo, trabalha a mente, mas ainda sente uma desconexão.
-                    </p>
-                     <p class="mt-4 text-xl text-gray-700 leading-relaxed">
-                        Este livro foi escrito para a sua alma. É uma conversa íntima com quem anseia por paz, direção e um reencontro com a própria essência e com o Criador. É a resposta a uma oração que talvez você nem soubesse que estava fazendo.
-                    </p>
-                    <a href="#comprar" class="cta-button inline-block mt-10 bg-sky-500 text-white font-bold text-lg py-4 px-10 rounded-full hover:bg-sky-600">Encontre a Paz que Você Procura</a>
-                 </div>
-            </section>
+            <!-- Seção Para Quem é Este Livro -->
+<section class="py-20 md:py-24 bg-gradient-to-b from-white/60 to-sky-50 rounded-3xl shadow-inner">
+  <div class="max-w-4xl mx-auto text-center px-6">
+    <h2 class="text-4xl font-bold text-gray-800 mb-6">Para Quem é Este Livro</h2>
+    <p class="text-lg text-gray-600 max-w-2xl mx-auto mb-12">
+      Este livro é para quem sente o chamado da alma.  
+      Para quem deseja mais do que sobreviver — quer viver em plenitude, com sentido e paz interior.
+    </p>
+    <div class="grid md:grid-cols-2 gap-8 text-left">
+      <div class="flex items-start">
+        <span class="text-yellow-500 font-bold text-3xl mr-4">•</span>
+        <p class="text-gray-700 leading-relaxed">Para quem sente que o corpo está cansado, mas o coração ainda busca força.</p>
+      </div>
+      <div class="flex items-start">
+        <span class="text-red-500 font-bold text-3xl mr-4">•</span>
+        <p class="text-gray-700 leading-relaxed">Para quem vive dividido entre razão e fé, e deseja encontrar equilíbrio.</p>
+      </div>
+      <div class="flex items-start">
+        <span class="text-blue-600 font-bold text-3xl mr-4">•</span>
+        <p class="text-gray-700 leading-relaxed">Para quem sente falta de silêncio interior, mesmo cercado de barulho.</p>
+      </div>
+      <div class="flex items-start">
+        <span class="text-yellow-600 font-bold text-3xl mr-4">•</span>
+        <p class="text-gray-700 leading-relaxed">Para quem busca compreender sua missão e reconectar-se ao Criador.</p>
+      </div>
+      <div class="flex items-start">
+        <span class="text-red-400 font-bold text-3xl mr-4">•</span>
+        <p class="text-gray-700 leading-relaxed">Para quem sente que há algo mais na vida — e quer finalmente descobrir o que é.</p>
+      </div>
+      <div class="flex items-start">
+        <span class="text-blue-400 font-bold text-3xl mr-4">•</span>
+        <p class="text-gray-700 leading-relaxed">Para quem deseja transformar dor em propósito e rotina em espiritualidade.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Seção Após Ler Este Livro -->
+<section class="py-20 md:py-24 text-center bg-white/60 rounded-3xl shadow-inner mt-16">
+  <div class="max-w-4xl mx-auto px-6">
+    <h2 class="text-4xl font-bold text-gray-800 mb-6">Após Ler Este Livro, Você Poderá:</h2>
+    <p class="text-lg text-gray-600 max-w-2xl mx-auto mb-12">
+      Cada capítulo é um convite à reconciliação interior.  
+      As transformações acontecem naturalmente, à medida que o leitor se permite sentir, refletir e viver com propósito.
+    </p>
+    <div class="grid md:grid-cols-2 gap-8 text-left">
+      <div class="flex items-start">
+        <span class="text-yellow-500 font-bold text-3xl mr-4">✦</span>
+        <p class="text-gray-700 leading-relaxed">Perceber o corpo não apenas como matéria, mas como morada da presença divina.</p>
+      </div>
+      <div class="flex items-start">
+        <span class="text-red-500 font-bold text-3xl mr-4">✦</span>
+        <p class="text-gray-700 leading-relaxed">Compreender melhor suas emoções e encontrar serenidade em meio ao caos.</p>
+      </div>
+      <div class="flex items-start">
+        <span class="text-blue-600 font-bold text-3xl mr-4">✦</span>
+        <p class="text-gray-700 leading-relaxed">Reconectar-se com o espiritual de forma leve, prática e cotidiana.</p>
+      </div>
+      <div class="flex items-start">
+        <span class="text-yellow-600 font-bold text-3xl mr-4">✦</span>
+        <p class="text-gray-700 leading-relaxed">Viver com mais clareza, propósito e uma sensação duradoura de paz interior.</p>
+      </div>
+      <div class="flex items-start">
+        <span class="text-red-400 font-bold text-3xl mr-4">✦</span>
+        <p class="text-gray-700 leading-relaxed">Reencontrar sentido em momentos de dúvida, enxergando o que antes parecia sem resposta.</p>
+      </div>
+      <div class="flex items-start">
+        <span class="text-blue-400 font-bold text-3xl mr-4">✦</span>
+        <p class="text-gray-700 leading-relaxed">Sentir a harmonia entre corpo, alma e espírito guiando seu dia a dia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 
             <!-- Seção Sobre o Autor -->
             <section class="py-16 md:py-24">
-                <div class="max-w-4xl mx-auto flex flex-col md:flex-row items-center text-center md:text-left gap-10 glass-card rounded-2xl p-8 md:p-12 shadow-lg">
-                    <div class="flex-shrink-0">
-                         <img src="https://placehold.co/200x200/FFFFFF/333333?text=Autor(a)" alt="Foto do autor(a)" class="rounded-full w-40 h-40 md:w-48 md:h-48 object-cover border-4 border-white shadow-md">
-                    </div>
+                 <div class="grid md:grid-cols-2 gap-12 items-center">
                     <div>
-                        <h2 class="text-3xl font-bold text-gray-800 mb-2">Sobre o Autor(a)</h2>
-                        <p class="text-lg text-gray-700 leading-relaxed">
-                            Aqui você pode contar um pouco da sua história. Fale sobre sua jornada, sua conexão com a missão do livro e o que o levou a escrever esta obra. Crie uma conexão pessoal com o leitor, mostrando a pessoa por trás das palavras.
-                        </p>
+                        <h3 class="text-xl font-bold text-yellow-600">UMA MENSAGEM DO AUTOR</h3>
+                        <h2 class="text-4xl font-bold text-gray-800 mt-2 mb-4">Minha História é a Prova Desta Missão</h2>
+                        <p class="text-lg text-gray-600 mb-4 leading-relaxed">[Aqui você conta um pouco da sua jornada, da sua conexão com a missão do livro e por que você é a pessoa certa para guiar o leitor. Crie uma conexão emocional, mostrando sua própria transformação.]</p>
+                    </div>
+                    <div class="flex justify-center">
+                        <!-- Substitua pela sua foto -->
+                        <img src="https://placehold.co/400x400/DDDDDD/333333?text=Sua+Foto" alt="Foto do autor" class="rounded-full shadow-2xl w-64 h-64 md:w-80 md:h-80 object-cover">
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Seção Prova Social -->
+            <section class="py-16 md:py-24 bg-white/50 rounded-lg shadow-inner">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-gray-800">O Que as Almas Transformadas Estão Dizendo</h2>
+                    <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">A jornada de cura já começou para muitos. Veja o que eles compartilham.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Depoimento 1 -->
+                    <div class="bg-white p-8 rounded-lg shadow-lg">
+                        <img src="https://placehold.co/80x80/DDDDDD/333333?text=Foto" alt="Foto do leitor" class="w-20 h-20 rounded-full mx-auto -mt-16 border-4 border-white">
+                        <p class="text-gray-600 italic mt-6">"Este livro foi um bálsamo para minha alma. Eu me sentia perdida e sem energia, e as palavras aqui me deram a clareza e a paz que eu tanto buscava. É uma leitura obrigatória!"</p>
+                        <p class="text-right font-bold text-gray-800 mt-4">- Maria S.</p>
+                    </div>
+                    <!-- Depoimento 2 -->
+                    <div class="bg-white p-8 rounded-lg shadow-lg">
+                        <img src="https://placehold.co/80x80/DDDDDD/333333?text=Foto" alt="Foto do leitor" class="w-20 h-20 rounded-full mx-auto -mt-16 border-4 border-white">
+                        <p class="text-gray-600 italic mt-6">"Eu sempre fui muito cético, mas a forma como o autor conecta o físico com o espiritual abriu meus olhos. Entendi a causa de muitos dos meus problemas. Minha vida mudou."</p>
+                        <p class="text-right font-bold text-gray-800 mt-4">- João P.</p>
+                    </div>
+                     <!-- Depoimento 3 -->
+                    <div class="bg-white p-8 rounded-lg shadow-lg">
+                        <img src="https://placehold.co/80x80/DDDDDD/333333?text=Foto" alt="Foto do leitor" class="w-20 h-20 rounded-full mx-auto -mt-16 border-4 border-white">
+                        <p class="text-gray-600 italic mt-6">"Uma obra divina, sem dúvidas. Cada capítulo parece uma conversa com Deus. Recomendo para todos que sentem que falta algo em suas vidas. Vocês encontrarão aqui."</p>
+                        <p class="text-right font-bold text-gray-800 mt-4">- Ana L.</p>
                     </div>
                 </div>
             </section>
@@ -265,6 +303,14 @@
                     </div>
                 </div>
 
+                <!-- Preço -->
+                <div class="my-10">
+                    <p class="text-xl text-gray-500 line-through">De R$129,90</p>
+                    <p class="text-lg text-gray-700 mt-2">Por apenas</p>
+                    <p class="text-6xl font-black text-green-600 my-1">R$79,90</p>
+                    <p class="font-semibold text-gray-800 text-lg">ou 12x de R$7,99 no cartão</p>
+                </div>
+                
                 <div class="mt-8">
                      <!-- Aqui você pode adicionar o link para a plataforma de vendas -->
                      <a href="#" class="cta-button inline-block bg-gradient-to-r from-yellow-500 to-yellow-600 text-white font-bold text-xl py-5 px-12 rounded-full shadow-2xl">Quero Comprar o Livro</a>
@@ -275,7 +321,7 @@
                 <div class="mt-12 flex flex-col md:flex-row justify-center items-center gap-8 md:gap-12">
                     <img src="https://placehold.co/250x60/F8F7F4/333333?text=Compra+100%25+Segura" alt="Selo de Compra Segura" class="h-12">
                     <div class="flex items-center gap-4">
-                        <img src="https://placehold.co/100x100/F8F7F4/333333?text=Selo+7+Dias" alt="Selo de Garantia de 7 Dias" class="h-20">
+                        <img src="https://i.imgur.com/lRr4cJl.png" alt="Selo de Garantia de 7 Dias" class="h-20">
                         <p class="text-gray-600 text-left max-w-xs"><strong>Garantia Incondicional de 7 Dias.</strong> <br>Seu risco é zero. Se não amar, peça seu dinheiro de volta.</p>
                     </div>
                 </div>
@@ -286,11 +332,9 @@
             <p class="text-gray-500">&copy; 2025 Corpo, Alma e Espírito. Todos os direitos reservados.</p>
         </footer>
     </div>
-
-
+    
     <script>
-        // Lógica para a animação de partículas
-        const canvas = document.getElementById('particle-canvas');
+        const canvas = document.getElementById('particles-js');
         const ctx = canvas.getContext('2d');
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
@@ -298,10 +342,16 @@
         let particlesArray;
 
         const particleColors = [
-            'rgba(220, 38, 38, 0.05)',  // Vermelho (Alma) - Opacidade muito baixa
-            'rgba(59, 130, 246, 0.05)', // Azul (Espírito) - Opacidade muito baixa
-            'rgba(234, 179, 8, 0.05)'    // Dourado (Corpo) - Opacidade muito baixa
+            'rgba(239, 68, 68, 0.05)', // Vermelho (Alma) com opacidade baixíssima
+            'rgba(59, 130, 246, 0.05)', // Azul (Espírito) com opacidade baixíssima
+            'rgba(234, 179, 8, 0.05)'  // Dourado (Corpo) com opacidade baixíssima
         ];
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            init();
+        });
 
         class Particle {
             constructor(x, y, directionX, directionY, size, color) {
@@ -314,12 +364,12 @@
             }
 
             draw() {
-                ctx.filter = 'blur(70px)'; // <-- A MÁGICA ACONTECE AQUI
+                ctx.filter = 'blur(70px)'; 
                 ctx.beginPath();
                 ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
                 ctx.fillStyle = this.color;
                 ctx.fill();
-                ctx.filter = 'none'; // <-- Reseta o filtro para a próxima partícula
+                ctx.filter = 'none'; 
             }
 
             update() {
@@ -340,11 +390,9 @@
             // Criar exatamente 2 partículas de cada cor, totalizando 6
             for (let i = 0; i < particleColors.length; i++) {
                 for (let j = 0; j < 2; j++) { // 2 partículas por cor
-                    let size = (Math.random() * 200) + 150; // Tamanho das partículas muito maior
-                    // Posição inicial aleatória em toda a tela para evitar concentração
+                    let size = (Math.random() * 200) + 150; 
                     let x = Math.random() * canvas.width;
                     let y = Math.random() * canvas.height;
-                    // Velocidade sutilmente aumentada para um movimento mais perceptível
                     let directionX = (Math.random() * 0.4) - 0.2; 
                     let directionY = (Math.random() * 0.4) - 0.2;
                     let color = particleColors[i];
@@ -355,18 +403,11 @@
 
         function animate() {
             requestAnimationFrame(animate);
-            ctx.clearRect(0, 0, innerWidth, innerHeight);
-
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
             for (let i = 0; i < particlesArray.length; i++) {
                 particlesArray[i].update();
             }
         }
-
-        window.addEventListener('resize', () => {
-            canvas.width = innerWidth;
-            canvas.height = innerHeight;
-            init();
-        });
 
         init();
         animate();
@@ -450,5 +491,4 @@
 
 </body>
 </html>
-
 
