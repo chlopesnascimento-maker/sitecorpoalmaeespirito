@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corpo, Alma e Espírito - Uma Jornada de Transformação</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=Playfair+Display:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos para a animação de partículas e fontes */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F7F4; /* Um branco mais quente e calmo */
+            color: #333;
+        }
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 1; /* Aumentado para dar mais visibilidade às partículas com baixa opacidade */
+        }
+        .cta-button {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px 0 rgba(0, 0, 0, 0.1);
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px 0 rgba(0, 0, 0, 0.15);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Canvas para a animação de partículas -->
+    <canvas id="particle-canvas"></canvas>
+
+    <div class="relative z-10">
+        <!-- Seção Hero -->
+        <header class="text-center py-20 md:py-32 px-4">
+                  
+            <h1 class="text-4xl md:text-6xl font-bold text-gray-800 leading-tight">Uma Jornada de Harmonia Entre</h1>
+            <h2 class="text-5xl md:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-500 via-red-500 to-blue-600 mt-2">Corpo, Alma e Espírito</h2>
+            <p class="mt-6 max-w-2xl mx-auto text-lg md:text-xl text-gray-600">Este não é apenas um livro. É um mapa para a paz interior, uma chave para a sua transformação e o cumprimento de uma missão divina.</p>
+            <a href="#comprar" class="cta-button inline-block mt-10 bg-yellow-500 text-white font-bold text-lg py-4 px-10 rounded-full hover:bg-yellow-600">Inicie Sua Transformação Agora</a>
+        </header>
+
+        <main class="container mx-auto px-6">
+            <!-- Seção de Curiosidade (Carrossel) -->
+            <section class="py-16 md:py-24">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-gray-800">Você já se sentiu assim?</h2>
+                    <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">Algumas perguntas ecoam em nosso interior, esperando por uma resposta.</p>
+                </div>
+                
+                <div id="curiosity-carousel-container" class="relative max-w-4xl mx-auto">
+                    <!-- Wrapper para esconder o overflow -->
+                    <div class="overflow-hidden rounded-xl shadow-2xl">
+                        <!-- Container dos Cards -->
+                        <div id="carousel-cards" class="flex transition-transform duration-500 ease-in-out">
+                            <!-- Card 1 (Imagem) -->
+                            <div class="carousel-card flex-shrink-0 w-full">
+                                <img src="https://placehold.co/800x500/2B6CB0/FFFFFF?text=Card+1:+Espírito" alt="Card com pergunta sobre energia espiritual" class="w-full h-auto object-cover">
+                            </div>
+                            <!-- Card 2 (Imagem) -->
+                            <div class="carousel-card flex-shrink-0 w-full">
+                                <img src="https://placehold.co/800x500/C53030/FFFFFF?text=Card+2:+Alma" alt="Card com pergunta sobre emoções da alma" class="w-full h-auto object-cover">
+                            </div>
+                            <!-- Card 3 (Imagem) -->
+                            <div class="carousel-card flex-shrink-0 w-full">
+                                <img src="https://placehold.co/800x500/D69E2E/FFFFFF?text=Card+3:+Corpo" alt="Card com pergunta sobre expressão do corpo" class="w-full h-auto object-cover">
+                            </div>
+                            <!-- Card 4 (Imagem) -->
+                            <div class="carousel-card flex-shrink-0 w-full">
+                                <img src="https://placehold.co/800x500/667EEA/FFFFFF?text=Card+4:+Harmonia" alt="Card com pergunta sobre a harmonia das esferas da vida" class="w-full h-auto object-cover">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botões de Navegação -->
+                    <button id="prevBtn" class="absolute top-1/2 -left-4 md:-left-16 transform -translate-y-1/2 bg-white/70 hover:bg-white p-3 rounded-full shadow-lg z-20 transition-all">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+                    </button>
+                    <button id="nextBtn" class="absolute top-1/2 -right-4 md:-right-16 transform -translate-y-1/2 bg-white/70 hover:bg-white p-3 rounded-full shadow-lg z-20 transition-all">
+                         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                    </button>
+                    
+                    <!-- Contador -->
+                    <div id="carousel-counter" class="text-center mt-6 text-gray-600 font-semibold text-lg"></div>
+                </div>
+            </section>
+
+
+            <!-- Seção Capa do Livro -->
+            <section class="py-16 md:py-24">
+                <div class="grid md:grid-cols-5 gap-12 items-center">
+                    <div class="md:col-span-2">
+                        <!-- Placeholder para Capa do Livro -->
+                        <div class="bg-gray-200 rounded-lg shadow-2xl p-4 transform transition duration-500 hover:scale-105">
+                             <img src="https://placehold.co/400x600/F8F7F4/333333?text=Capa+do+Livro" alt="Capa do livro Corpo, Alma e Espírito" class="rounded-md w-full">
+                        </div>
+                    </div>
+                    <div class="md:col-span-3">
+                        <h2 class="text-4xl font-bold text-gray-800 mb-4">Uma Missão Divina em Palavras</h2>
+                        <p class="text-lg text-gray-600 mb-4 leading-relaxed">
+                            "Corpo, Alma e Espírito" nasceu de um profundo chamado, uma missão confiada por Deus para trazer luz, cura e direção. Cada página foi escrita não apenas com tinta, mas com oração, buscando traduzir a sabedoria celestial em um guia prático e tocante para a sua vida.
+                        </p>
+                        <p class="text-lg text-gray-600 leading-relaxed">
+                            É um livro para ser sentido, não apenas lido. É um convite para pausar, respirar e se reconectar com as três partes essenciais do seu ser, encontrando a harmonia que o Criador planejou para você desde o início.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seção Sobre o Livro (Ícones) -->
+            <section class="py-16">
+                <div class="grid md:grid-cols-3 gap-12 text-center">
+                    <!-- Corpo -->
+                    <div class="flex flex-col items-center">
+                        <div class="p-5 rounded-full bg-yellow-100 mb-4">
+                            <!-- Ícone PNG Placeholder para Corpo -->
+                            <img src="https://placehold.co/48x48/FEEBC8/D69E2E?text=Icon" alt="Ícone representando o Corpo" class="w-12 h-12">
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-2 text-yellow-800">Corpo</h3>
+                        <p class="text-gray-600">Aprenda a honrar seu templo sagrado. Descubra a conexão entre o bem-estar físico e a clareza espiritual.</p>
+                    </div>
+                    <!-- Alma -->
+                     <div class="flex flex-col items-center">
+                        <div class="p-5 rounded-full bg-red-100 mb-4">
+                            <!-- Ícone PNG Placeholder para Alma -->
+                            <img src="https://placehold.co/48x48/FED7D7/C53030?text=Icon" alt="Ícone representando a Alma" class="w-12 h-12">
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-2 text-red-800">Alma</h3>
+                        <p class="text-gray-600">Navegue pelas suas emoções e propósito. Entenda o que move sua alma e encontre seu verdadeiro eu.</p>
+                    </div>
+                    <!-- Espírito -->
+                     <div class="flex flex-col items-center">
+                        <div class="p-5 rounded-full bg-sky-100 mb-4">
+                           <!-- Ícone PNG Placeholder para Espírito -->
+                           <img src="https://placehold.co/48x48/BEE3F8/2B6CB0?text=Icon" alt="Ícone representando o Espírito" class="w-12 h-12">
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-2 text-blue-800">Espírito</h3>
+                        <p class="text-gray-600">Eleve sua conexão com o Divino. Fortaleça sua fé e sinta a serenidade de uma vida guiada pelo Espírito.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Seção Esboço do Livro -->
+            <section class="py-16 md:py-24">
+                 <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-gray-800">O Que Você Encontrará Nestas Páginas?</h2>
+                    <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">Uma prévia da jornada que aguarda por você. Um vislumbre do caminho para a plenitude.</p>
+                </div>
+                <div class="max-w-4xl mx-auto glass-card rounded-2xl p-8 md:p-12 shadow-lg">
+                    <ul class="space-y-6">
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 h-6 w-6 rounded-full bg-sky-200 flex items-center justify-center mr-4 mt-1">
+                                <span class="text-sky-700 font-bold text-sm">1</span>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-semibold text-gray-800">Parte I: O Templo (Corpo)</h4>
+                                <p class="text-gray-600 mt-1">Reconhecendo o corpo como um presente divino. Nutrição, movimento e descanso como atos de adoração e autocuidado.</p>
+                            </div>
+                        </li>
+                         <li class="flex items-start">
+                            <div class="flex-shrink-0 h-6 w-6 rounded-full bg-red-200 flex items-center justify-center mr-4 mt-1">
+                                <span class="text-red-700 font-bold text-sm">2</span>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-semibold text-gray-800">Parte II: A Essência (Alma)</h4>
+                                <p class="text-gray-600 mt-1">Mergulhando no mundo das emoções, dos sonhos e do propósito de vida. Como curar feridas e libertar seu potencial.</p>
+                            </div>
+                        </li>
+                         <li class="flex items-start">
+                            <div class="flex-shrink-0 h-6 w-6 rounded-full bg-yellow-200 flex items-center justify-center mr-4 mt-1">
+                                <span class="text-yellow-700 font-bold text-sm">3</span>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-semibold text-gray-800">Parte III: A Conexão (Espírito)</h4>
+                                <p class="text-gray-600 mt-1">Desenvolvendo a intimidade com Deus. Práticas de oração, meditação e como ouvir a voz do Espírito no seu dia a dia.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 h-6 w-6 rounded-full bg-gray-300 flex items-center justify-center mr-4 mt-1">
+                                <span class="text-gray-700 font-bold text-sm">4</span>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-semibold text-gray-800">Parte IV: A Sinfonia da Harmonia</h4>
+                                <p class="text-gray-600 mt-1">Integrando as três esferas para viver uma vida plena, equilibrada e com um profundo senso de paz e significado.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Seção de Conexão Emocional (Por que comprar?) -->
+            <section class="py-16 md:py-24 text-center bg-sky-50 rounded-3xl my-16">
+                 <div class="max-w-3xl mx-auto px-4">
+                    <h2 class="text-4xl font-bold text-gray-800">Você sente que algo está faltando?</h2>
+                    <p class="mt-6 text-xl text-gray-700 leading-relaxed">
+                        Talvez você busque respostas em meio ao caos do dia a dia. Talvez sinta um vazio que nada parece preencher, ou uma busca incessante por um propósito maior. Você cuida do corpo, trabalha a mente, mas ainda sente uma desconexão.
+                    </p>
+                     <p class="mt-4 text-xl text-gray-700 leading-relaxed">
+                        Este livro foi escrito para a sua alma. É uma conversa íntima com quem anseia por paz, direção e um reencontro com a própria essência e com o Criador. É a resposta a uma oração que talvez você nem soubesse que estava fazendo.
+                    </p>
+                    <a href="#comprar" class="cta-button inline-block mt-10 bg-sky-500 text-white font-bold text-lg py-4 px-10 rounded-full hover:bg-sky-600">Encontre a Paz que Você Procura</a>
+                 </div>
+            </section>
+
+            <!-- Seção Sobre o Autor -->
+            <section class="py-16 md:py-24">
+                <div class="max-w-4xl mx-auto flex flex-col md:flex-row items-center text-center md:text-left gap-10 glass-card rounded-2xl p-8 md:p-12 shadow-lg">
+                    <div class="flex-shrink-0">
+                         <img src="https://placehold.co/200x200/FFFFFF/333333?text=Autor(a)" alt="Foto do autor(a)" class="rounded-full w-40 h-40 md:w-48 md:h-48 object-cover border-4 border-white shadow-md">
+                    </div>
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-800 mb-2">Sobre o Autor(a)</h2>
+                        <p class="text-lg text-gray-700 leading-relaxed">
+                            Aqui você pode contar um pouco da sua história. Fale sobre sua jornada, sua conexão com a missão do livro e o que o levou a escrever esta obra. Crie uma conexão pessoal com o leitor, mostrando a pessoa por trás das palavras.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Seção CTA Final -->
+        <section id="comprar" class="py-24">
+             <div class="text-center">
+                <h2 class="text-4xl font-bold text-gray-800">Sua Jornada Começa Agora</h2>
+                <p class="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">Receba a inspiração e a orientação divina que foram derramadas em cada palavra deste livro.</p>
+                
+                <!-- Countdown Timer -->
+                <div id="countdown-container" class="my-10">
+                    <p class="text-xl text-gray-700 font-semibold mb-4">Oferta de Lançamento termina em:</p>
+                    <div class="flex justify-center space-x-4 md:space-x-8 text-gray-800" id="timer">
+                        <div class="text-center p-4 bg-white/50 rounded-lg shadow-md min-w-[80px]">
+                            <span id="days" class="text-4xl lg:text-5xl font-bold">00</span>
+                            <span class="block text-sm uppercase">Dias</span>
+                        </div>
+                        <div class="text-center p-4 bg-white/50 rounded-lg shadow-md min-w-[80px]">
+                            <span id="hours" class="text-4xl lg:text-5xl font-bold">00</span>
+                            <span class="block text-sm uppercase">Horas</span>
+                        </div>
+                        <div class="text-center p-4 bg-white/50 rounded-lg shadow-md min-w-[80px]">
+                            <span id="minutes" class="text-4xl lg:text-5xl font-bold">00</span>
+                            <span class="block text-sm uppercase">Minutos</span>
+                        </div>
+                        <div class="text-center p-4 bg-white/50 rounded-lg shadow-md min-w-[80px]">
+                            <span id="seconds" class="text-4xl lg:text-5xl font-bold">00</span>
+                            <span class="block text-sm uppercase">Segundos</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8">
+                     <!-- Aqui você pode adicionar o link para a plataforma de vendas -->
+                     <a href="#" class="cta-button inline-block bg-gradient-to-r from-yellow-500 to-yellow-600 text-white font-bold text-xl py-5 px-12 rounded-full shadow-2xl">Quero Comprar o Livro</a>
+                </div>
+                <p class="mt-4 text-sm text-gray-500">Compra segura e entrega para todo o Brasil.</p>
+
+                 <!-- Selos de Segurança e Garantia -->
+                <div class="mt-12 flex flex-col md:flex-row justify-center items-center gap-8 md:gap-12">
+                    <img src="https://placehold.co/250x60/F8F7F4/333333?text=Compra+100%25+Segura" alt="Selo de Compra Segura" class="h-12">
+                    <div class="flex items-center gap-4">
+                        <img src="https://placehold.co/100x100/F8F7F4/333333?text=Selo+7+Dias" alt="Selo de Garantia de 7 Dias" class="h-20">
+                        <p class="text-gray-600 text-left max-w-xs"><strong>Garantia Incondicional de 7 Dias.</strong> <br>Seu risco é zero. Se não amar, peça seu dinheiro de volta.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center py-8 border-t border-gray-200">
+            <p class="text-gray-500">&copy; 2025 Corpo, Alma e Espírito. Todos os direitos reservados.</p>
+        </footer>
+    </div>
+
+
+    <script>
+        // Lógica para a animação de partículas
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particlesArray;
+
+        const particleColors = [
+            'rgba(220, 38, 38, 0.05)',  // Vermelho (Alma) - Opacidade muito baixa
+            'rgba(59, 130, 246, 0.05)', // Azul (Espírito) - Opacidade muito baixa
+            'rgba(234, 179, 8, 0.05)'    // Dourado (Corpo) - Opacidade muito baixa
+        ];
+
+        class Particle {
+            constructor(x, y, directionX, directionY, size, color) {
+                this.x = x;
+                this.y = y;
+                this.directionX = directionX;
+                this.directionY = directionY;
+                this.size = size;
+                this.color = color;
+            }
+
+            draw() {
+                ctx.filter = 'blur(70px)'; // <-- A MÁGICA ACONTECE AQUI
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                ctx.filter = 'none'; // <-- Reseta o filtro para a próxima partícula
+            }
+
+            update() {
+                if (this.x > canvas.width || this.x < 0) {
+                    this.directionX = -this.directionX;
+                }
+                if (this.y > canvas.height || this.y < 0) {
+                    this.directionY = -this.directionY;
+                }
+                this.x += this.directionX;
+                this.y += this.directionY;
+                this.draw();
+            }
+        }
+
+        function init() {
+            particlesArray = [];
+            // Criar exatamente 2 partículas de cada cor, totalizando 6
+            for (let i = 0; i < particleColors.length; i++) {
+                for (let j = 0; j < 2; j++) { // 2 partículas por cor
+                    let size = (Math.random() * 200) + 150; // Tamanho das partículas muito maior
+                    // Posição inicial aleatória em toda a tela para evitar concentração
+                    let x = Math.random() * canvas.width;
+                    let y = Math.random() * canvas.height;
+                    // Velocidade sutilmente aumentada para um movimento mais perceptível
+                    let directionX = (Math.random() * 0.4) - 0.2; 
+                    let directionY = (Math.random() * 0.4) - 0.2;
+                    let color = particleColors[i];
+                    particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+                }
+            }
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            ctx.clearRect(0, 0, innerWidth, innerHeight);
+
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+            }
+        }
+
+        window.addEventListener('resize', () => {
+            canvas.width = innerWidth;
+            canvas.height = innerHeight;
+            init();
+        });
+
+        init();
+        animate();
+        
+        // --- Lógica do Countdown ---
+        const countdownDate = new Date().setDate(new Date().getDate() + 3); // A oferta termina em 3 dias a partir de agora
+
+        const countdownFunction = setInterval(() => {
+            const now = new Date().getTime();
+            const distance = countdownDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            const daysEl = document.getElementById('days');
+            const hoursEl = document.getElementById('hours');
+            const minutesEl = document.getElementById('minutes');
+            const secondsEl = document.getElementById('seconds');
+
+            if (distance > 0 && daysEl && hoursEl && minutesEl && secondsEl) {
+                daysEl.innerText = days < 10 ? '0' + days : days;
+                hoursEl.innerText = hours < 10 ? '0' + hours : hours;
+                minutesEl.innerText = minutes < 10 ? '0' + minutes : minutes;
+                secondsEl.innerText = seconds < 10 ? '0' + seconds : seconds;
+            } else {
+                 clearInterval(countdownFunction);
+                 const timerEl = document.getElementById('timer');
+                 if(timerEl) timerEl.innerHTML = '<p class="text-xl text-red-600 font-bold w-full">Oferta Encerrada!</p>';
+            }
+        }, 1000);
+
+        // --- Lógica do Carrossel de Curiosidade ---
+        const carouselCards = document.getElementById('carousel-cards');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const cards = document.querySelectorAll('.carousel-card');
+        const counterElement = document.getElementById('carousel-counter');
+        
+        let currentIndex = 0;
+        const totalCards = cards.length;
+
+        function updateCarousel() {
+            if (cards.length > 0) {
+                const cardWidth = cards[0].offsetWidth;
+                carouselCards.style.transform = `translateX(-${currentIndex * cardWidth}px)`;
+                if (counterElement) {
+                    counterElement.textContent = `${currentIndex + 1} / ${totalCards}`;
+                }
+            }
+        }
+
+        nextBtn.addEventListener('click', () => {
+            if (currentIndex < totalCards - 1) {
+                currentIndex++;
+            } else {
+                currentIndex = 0; // Volta para o primeiro
+            }
+            updateCarousel();
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentIndex > 0) {
+                currentIndex--;
+            } else {
+                currentIndex = totalCards - 1; // Vai para o último
+            }
+            updateCarousel();
+        });
+        
+        // Ajusta o carrossel no redimensionamento da janela
+        window.addEventListener('resize', () => {
+             updateCarousel();
+        });
+        
+        // Chamada inicial para configurar o carrossel
+        updateCarousel();
+
+    </script>
+
+</body>
+</html>
+
+
